@@ -1,0 +1,38 @@
+{
+  "name": "cs-js",
+  "version": "0.2.0",
+  "description": "Браузерный и десктопный шутер с мультиплеером",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "electron": "electron .",
+    "pack": "electron-builder --win --dir",
+    "dist": "electron-builder --win",
+    "installer": "powershell -ExecutionPolicy Bypass -File installer/build.ps1"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/core": "^6.1.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.csjs.game",
+    "productName": "CS.js",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*"
+    ],
+    "win": {
+      "target": "dir"
+    }
+  }
+}

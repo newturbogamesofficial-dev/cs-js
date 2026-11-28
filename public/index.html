@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CS.js</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Вход и регистрация -->
+  <div id="auth" class="screen">
+    <h1>CS.js</h1>
+    <div class="row">
+      <button id="tab-login" class="tabs-on">Вход</button>
+      <button id="tab-reg">Регистрация</button>
+    </div>
+    <input id="login" placeholder="Логин">
+    <input id="password" type="password" placeholder="Пароль">
+    <input id="nick" class="hidden" placeholder="Ник">
+    <button id="auth-btn" class="primary">Войти</button>
+    <p id="auth-err" class="err"></p>
+  </div>
+
+  <!-- Меню -->
+  <div id="menu" class="screen hidden">
+    <header>
+      <div>
+        <div id="me-nick" class="who"></div>
+        <div id="me-meta" class="meta"></div>
+      </div>
+      <div id="me-xp" class="meta"></div>
+    </header>
+    <nav>
+      <button data-tab="play" class="tabs-on">Играть</button>
+      <button data-tab="friends">Друзья</button>
+      <button data-tab="market">Рынок</button>
+      <button data-tab="shop">Магазин</button>
+      <button data-tab="inv">Инвентарь</button>
+      <button data-tab="quests">Квесты</button>
+      <button data-tab="profile">Профиль</button>
+    </nav>
+    <section id="tab-content"></section>
+  </div>
+
+  <!-- HUD в матче -->
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <span id="score-a" class="team-a">A 0</span>
+      <span id="timer">5:00</span>
+      <span id="score-b" class="team-b">0 B</span>
+    </div>
+    <div id="crosshair">+</div>
+    <div id="bottombar">
+      <div id="hp-wrap">
+        <div id="hp-track"><div id="hp-bar"></div></div>
+        <span id="hp">100</span>
+      </div>
+      <div id="ammo"></div>
+    </div>
+    <div id="feed"></div>
+    <table id="score" class="hidden"></table>
+    <div id="hit"></div>
+  </div>
+
+  <!-- Экран убийства: показывается после смерти до возрождения -->
+  <div id="killcam" class="overlay hidden">
+    <div class="box kc">
+      <p class="muted">Вас убил</p>
+      <h2 id="kc-killer"></h2>
+      <p id="kc-team" class="muted"></p>
+      <div class="weapon">
+        <span id="kc-swatch" class="swatch big"></span>
+        <span id="kc-weapon"></span>
+      </div>
+      <p id="kc-timer" class="muted"></p>
+    </div>
+  </div>
+
+  <!-- Пауза -->
+  <div id="pause" class="overlay hidden">
+    <div class="box">
+      <h2>Пауза</h2>
+      <button id="resume" class="primary">Продолжить</button>
+      <button id="exit" class="danger">Выйти из матча</button>
+      <p>WASD — движение · мышь — обзор · Пробел — прыжок · ЛКМ — выстрел · R — перезарядка · Tab — таблица</p>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

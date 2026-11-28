@@ -1,0 +1,10 @@
+{
+  "appId": "com.csjs.game",
+  "appName": "CS.js",
+  "webDir": "www",
+  "server": {
+    "url": "https://ВАШ-АДРЕС-СЕРВЕРА",
+    "cleartext": false,
+    "androidScheme": "https"
+  }
+}
